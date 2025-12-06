@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Alumno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Registrar Alumno</h2>
+    <form method="POST">
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre" required><br>
+        <label>DNI:</label><br>
+        <input type="text" name="dni" required><br>
+        <label>Certificado de Alumno Regular:</label><br>
+        <input type="text" name="certificado" required><br><br>
+        <button type="submit">Registrar Alumno</button>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <a href="{{ url_for('bienvenida') }}">Volver a bienvenida</a>
+</body>
+</html>

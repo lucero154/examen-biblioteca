@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Libro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Registrar Libro</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <input type="text" name="titulo" placeholder="Título del libro">
+            <input type="text" name="autor" placeholder="Autor">
+            <input type="text" name="estado" placeholder="Estado (bueno/deteriorado)">
+            <input type="number" name="cantidad" placeholder="Cantidad de ejemplares">
+            <button type="submit">Registrar Libro</button>
+        </form>
+        <a href="{{ url_for('bienvenida') }}">Volver a Bienvenida</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenida</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenido a la Biblioteca</h1>
+        <a href="{{ url_for('registrar_libro') }}"><button>Registrar Libro</button></a>
+        <a href="{{ url_for('prestar_libro') }}"><button>Prestar Libro</button></a>
+        <a href="{{ url_for('devolver_libro') }}"><button>Devolver Libro</button></a>
+        <a href="{{ url_for('registro') }}"><button>Registrar Alumno</button></a>
+    </div>
+</body>
+</html>
